@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Terça dos Tacos | Roube um Mob</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#593016,#17120d 55%,#090909);color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}main{position:relative;z-index:1;width:min(760px,94%);padding:40px 12px}.tag{letter-spacing:4px;color:#ffce65;font-weight:bold}h1{font-size:clamp(40px,9vw,86px);line-height:1;margin:20px 0;color:#ffcf42;text-shadow:0 5px #9e4812,0 0 35px #ff8b3677;font-weight:1000}p{font-size:18px;color:#f4dfc3}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:32px auto;max-width:620px}.unit{background:#231a13;border:2px solid #b66a27;border-bottom:5px solid #ffae35;border-radius:12px;padding:18px 3px;box-shadow:0 0 20px #ff9c2222}.num{display:block;font-size:clamp(26px,7vw,60px);font-weight:900;font-variant-numeric:tabular-nums}.unit small{color:#ffcf70;font-size:clamp(9px,2.5vw,13px);letter-spacing:1px}.taco{font-size:80px;display:inline-block;animation:bounce 2s ease-in-out infinite}@keyframes bounce{50%{transform:translateY(-12px) rotate(8deg)}}.fall{position:fixed;top:-80px;pointer-events:none;animation:fall linear infinite;opacity:.25}@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}footer{margin-top:36px;color:#bfa98e;font-size:13px;letter-spacing:2px}@media(prefers-reduced-motion:reduce){.fall,.taco{animation:none}.fall{display:none}}
+</style></head><body><main><div class="tag">ROUBE UM MOB • EVENTO ESPECIAL</div><div class="taco">🌮</div><h1>TERÇA DOS TACOS</h1><p>Prepare-se para o grande evento!</p><p><strong>Toda terça-feira • 17:00</strong><br>Horário de Brasília<br><span id="next"></span></p><div id="status" class="tag">O EVENTO COMEÇA EM</div><div class="timer" id="timer"><div class="unit"><span class="num" id="d">00</span><small>DIAS</small></div><div class="unit"><span class="num" id="h">00</span><small>HORAS</small></div><div class="unit"><span class="num" id="m">00</span><small>MINUTOS</small></div><div class="unit"><span class="num" id="s">00</span><small>SEGUNDOS</small></div></div><p>Chame seus amigos e venha jogar!</p><footer>TDL STUDIO • MINECRAFT</footer></main><script>
+const H=3600000, DAY=24*H;
+function tick(){
+ const now=Date.now(), br=new Date(now-3*H);
+ const midnight=Date.UTC(br.getUTCFullYear(),br.getUTCMonth(),br.getUTCDate())+3*H;
+ let target=midnight+((2-br.getUTCDay()+7)%7)*DAY+17*H;
+ const live=now>=target && now<target+H;
+ if(now>=target+H)target+=7*DAY;
+ const n=live?0:Math.max(0,Math.ceil((target-now)/1000));
+ const values=[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60];
+ ['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
+ document.getElementById('status').textContent=live?'🎉 O EVENTO COMEÇOU!':'O EVENTO COMEÇA EM';
+ document.getElementById('next').textContent=(live?'Evento de hoje: ':'Próximo evento: ')+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long',year:'numeric'}).format(target);
+}tick();setInterval(tick,250);for(let i=0;i<18;i++){const e=document.createElement('span');e.className='fall';e.textContent='🌮';e.style.left=(i*37%100)+'%';e.style.fontSize=(22+i%5*7)+'px';e.style.animationDuration=(7+i%7)+'s';e.style.animationDelay=(-i*1.7)+'s';document.body.append(e);}
+</script></body></html>
